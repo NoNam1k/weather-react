@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Погодный Виджет</title>
+    <meta name="description" content="Простой погодный виджет с прогнозом для любого города">
+    
+    <!-- Предзагрузка шрифтов для лучшей производительности -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+      /* Предзагрузка критических стилей */
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+          'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+      }
+      
+      /* Лоадер на время загрузки React */
+      #root {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      
+      .loading-spinner {
+        display: inline-block;
+        width: 50px;
+        height: 50px;
+        border: 3px solid #ffffff;
+        border-radius: 50%;
+        border-top-color: transparent;
+        animation: spin 1s ease-in-out infinite;
+      }
+      
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+      
+      .initial-loading {
+        text-align: center;
+        color: white;
+        font-size: 18px;
+      }
+      
+      .initial-loading p {
+        margin-top: 15px;
+        font-weight: 500;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div class="initial-loading">
+        <div class="loading-spinner"></div>
+        <p>Загрузка погодного виджета...</p>
+      </div>
+    </div>
+    <script type="module" src="/src/main.jsx"></script>
+    
+    <script>
+      // Убираем лоадер после загрузки приложения
+      window.addEventListener('load', function() {
+        setTimeout(() => {
+          const loadingElement = document.querySelector('.initial-loading');
+          if (loadingElement) {
+            loadingElement.style.display = 'none';
+          }
+        }, 100);
+      });
+    </script>
+  </body>
+</html>
